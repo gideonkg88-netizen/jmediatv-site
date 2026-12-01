@@ -6,7 +6,7 @@
 @endphp
 <div class="continue">
     <a class="still lift" href="{{ route('watch', ['video' => $item['video_id'], 'title' => $item['title']['slug']]) }}" title="Resume {{ $item['title']['name'] }}">
-        @include('partials.art', ['path' => $item['title']['backdrop'] ?? $item['title']['poster'] ?? null])
+        @include('partials.art', ['path' => ($item['title']['thumbnail'] ?? null) ?: ($item['title']['backdrop'] ?? null) ?: ($item['title']['poster'] ?? null)])
         <span class="scrim"></span>
         <span class="disc"><x-icon name="play"/></span>
         @include('partials.caption', ['title' => $item['title']])

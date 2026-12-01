@@ -11,7 +11,7 @@ class Catalog
      */
     public static function homeSections(array $titles, array $continue): array
     {
-        $withBackdrop = array_values(array_filter($titles, fn ($t) => !empty($t['backdrop'])));
+        $withBackdrop = array_values(array_filter($titles, fn ($t) => !empty($t['backdrop']) || !empty($t['mobile_backdrop'])));
         $withPoster = array_values(array_filter($titles, fn ($t) => !empty($t['poster'])));
         $featured = array_slice($withBackdrop ?: ($withPoster ?: $titles), 0, 5);
 

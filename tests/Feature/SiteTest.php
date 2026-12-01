@@ -20,7 +20,7 @@ class SiteTest extends TestCase
     {
         return array_merge([
             'id' => 1, 'slug' => 'deepfake', 'kind' => 'film', 'name' => 'Deepfake', 'synopsis' => 'A story.',
-            'year' => 2025, 'genres' => ['thriller'], 'rating' => '16', 'poster' => '/images/p.jpg', 'backdrop' => '/images/b.jpg',
+            'year' => 2025, 'genres' => ['thriller'], 'rating' => '16', 'poster' => '/images/p.jpg', 'backdrop' => '/images/b.jpg', 'thumbnail' => '/images/t.jpg', 'mobile_backdrop' => '/images/m.jpg',
             'release_date' => '2025-08-15', 'cast' => [['name' => 'Nia Mwende', 'character' => 'Nia', 'role' => 'Lead']],
             'production' => ['directors' => ['A Director']],
         ], $extra);
@@ -71,7 +71,7 @@ class SiteTest extends TestCase
         $this->fakeApi();
         $this->signIn();
         $this->get('/')->assertOk()->assertSee('Top 10 newest titles')->assertSee('Series to binge')
-            ->assertSee('https://api.example.com/images/b.jpg', false)->assertSee('PREMIUM');
+            ->assertSee('https://api.example.com/images/b.jpg', false)->assertSee('https://api.example.com/images/m.jpg', false)->assertSee('PREMIUM');
         $this->get('/title/deepfake')->assertOk()->assertSee('Resume')->assertSee('20m left')
             ->assertSee('Nia Mwende')->assertSee('A Director')->assertSee('/watch/7?title=deepfake', false);
         $this->get('/account')->assertOk()->assertSee('Active until')->assertSee('Extend my plan');

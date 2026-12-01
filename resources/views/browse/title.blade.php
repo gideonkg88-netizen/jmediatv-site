@@ -76,7 +76,7 @@
             @php($p = !empty($v['completed']) ? 1 : Format::progress($v['resume_position_s'] ?? null, $v['duration_s'] ?? null))
             <a class="episode {{ $planActive ? '' : 'disabled' }}" href="{{ $planActive ? $watchUrl($v) : '#' }}">
                 <span class="still">
-                    @include('partials.art', ['path' => ($title['backdrop'] ?? null) ?: ($title['poster'] ?? null)])
+                    @include('partials.art', ['path' => ($title['thumbnail'] ?? null) ?: ($title['backdrop'] ?? null) ?: ($title['poster'] ?? null)])
                     <span class="disc {{ !empty($v['completed']) ? 'done' : '' }}"><x-icon :name="!empty($v['completed']) ? 'check' : 'play'"/></span>
                     @if ($p)<span class="progress"><i style="width: {{ round($p * 100, 1) }}%"></i></span>@endif
                 </span>

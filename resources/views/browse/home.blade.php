@@ -12,7 +12,7 @@
         @foreach ($featured as $i => $t)
             <a class="hero-slide {{ $i === 0 ? 'on' : '' }}" href="{{ route('title', $t['slug']) }}" tabindex="-1" aria-hidden="{{ $i === 0 ? 'false' : 'true' }}">
                 <div class="art">
-                    @if ($tall = \App\Services\Jammo::imageUrl(($t['poster'] ?? null) ?: ($t['backdrop'] ?? null)))
+                    @if ($tall = \App\Services\Jammo::imageUrl(($t['mobile_backdrop'] ?? null) ?: ($t['poster'] ?? null) ?: ($t['backdrop'] ?? null)))
                         <img class="tall" src="{{ $tall }}" alt="" loading="{{ $i === 0 ? 'eager' : 'lazy' }}">
                     @endif
                     @if ($wide = \App\Services\Jammo::imageUrl(($t['backdrop'] ?? null) ?: ($t['poster'] ?? null)))
