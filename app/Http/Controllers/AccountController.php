@@ -90,4 +90,32 @@ class AccountController extends Controller
         }
         return back()->with('linked', $r['client'] ?? 'Your TV');
     }
+
+    /** Public: explains what deleting removes; signed-in viewers can delete right here. */
+    public function deleteForm()
+    {
+        $account = null;
+        if ($this->jammo->signedIn()) {
+            try {
+                $account = $this->jammo->get('/me');
+            } catch (\App\Exceptions\SignedOutException|ApiException) {
+                $account = null;
+            }
+        }
+        return view('legal.delete-account', ['account' => $account, 'deleted' => (bool) session('deleted')]);
+    }
+
+    public function delete(Request $request)
+    {
+        $data = $request->validate(['password' => 'nullable|string', 'confirm' => 'accepted'],
+            ['confirm.accepted' => 'Tick the box to confirm you want to delete your account.']);
+        try {
+            $this->jammo->post('/me/delete', array_filter(['password' => $data['password'] ?? null]),
+                [403 => 'Your password is wrong.']);
+        } catch (ApiException $e) {
+            return back()->withErrors(['delete' => $e->getMessage()]);
+        }
+        $this->jammo->signOut();
+        return redirect()->route('delete-account')->with('deleted', true);
+    }
 }

@@ -23,6 +23,7 @@
     </div>
     @include('partials.password', ['name' => 'password', 'required' => true, 'minlength' => 8, 'autocomplete' => 'new-password', 'help' => 'At least 8 characters'])
     @if ($errors->any())<p class="error-text" role="alert">{{ $errors->first() }}</p>@endif
+    <p class="small muted" style="margin: 0">By creating an account you agree to how we use your data, as set out in our <a href="{{ route('privacy') }}" style="color: var(--pink-bright)">privacy policy</a>.</p>
     <button class="btn btn-primary" type="submit">Create account</button>
     <a class="text-btn" href="{{ route('signin') }}" style="text-align: center">I already have an account</a>
 </form>

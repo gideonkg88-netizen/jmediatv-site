@@ -10,8 +10,11 @@ class AuthController extends Controller
 {
     public function __construct(private Jammo $jammo) {}
 
-    public function signInForm()
+    public function signInForm(Request $request)
     {
+        if ($request->query('next') === 'delete-account') {
+            $request->session()->put('url.intended', route('delete-account'));
+        }
         return view('auth.signin', ['expired' => (bool) session('expired')]);
     }
 

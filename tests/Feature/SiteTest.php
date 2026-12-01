@@ -148,4 +148,28 @@ class SiteTest extends TestCase
         $this->from('/account/link-tv')->post('/account/link-tv', ['code' => 'bcdf2345'])->assertSessionHas('linked', 'Living room TV');
         Http::assertSent(fn (Request $r) => $r->url() === self::API . '/auth/device/approve' && $r['user_code'] === 'BCDF-2345');
     }
+
+    public function test_privacy_and_delete_pages_are_public(): void
+    {
+        $this->get('/privacy-policy')->assertOk()->assertSee('Privacy policy')->assertSee('Safaricom');
+        $this->get('/delete-account')->assertOk()->assertSee('Sign in to delete')->assertSee('What we keep');
+    }
+
+    public function test_signed_in_viewer_deletes_their_account(): void
+    {
+        $this->fakeApi([
+            self::API . '/me' => Http::response(['id' => 'u1', 'email' => 'v@example.com', 'has_password' => true, 'plan_active' => false]),
+            self::API . '/me/delete' => Http::sequence()->push(['detail' => 'password is wrong'], 403)->push(null, 204),
+            self::API . '/auth/logout' => Http::response(null, 204),
+        ]);
+        $this->signIn();
+        $this->get('/delete-account')->assertOk()->assertSee('Signed in as')->assertSee('Delete my account');
+        $this->from('/delete-account')->post('/delete-account', ['password' => 'x'])->assertSessionHasErrors('confirm');
+        $this->from('/delete-account')->post('/delete-account', ['password' => 'wrong', 'confirm' => '1'])
+            ->assertSessionHasErrors(['delete' => 'Your password is wrong.']);
+        $this->post('/delete-account', ['password' => 'secret123', 'confirm' => '1'])->assertRedirect('/delete-account');
+        $this->get('/delete-account')->assertSee('Your account has been deleted.');
+        $this->get('/')->assertRedirect('/signin');
+        Http::assertSent(fn (Request $r) => $r->url() === self::API . '/me/delete' && $r['password'] === 'secret123');
+    }
 }

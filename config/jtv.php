@@ -18,4 +18,9 @@ return [
     'dev_tools' => (bool) env('JTV_DEV_TOOLS', false),
 
     'play_store_url' => env('JTV_PLAY_STORE_URL', 'https://play.google.com/store/apps/details?id=com.jmedia.tv'),
+
+    // Shown on the privacy policy and delete-account pages (used by Google Play).
+    'company' => env('JTV_COMPANY', 'JTV'),
+    'support_email' => env('JTV_SUPPORT_EMAIL', 'support@jmediatv.co.ke'),
+    'policy_updated' => env('JTV_POLICY_UPDATED', '2026-12-01'),
 ];

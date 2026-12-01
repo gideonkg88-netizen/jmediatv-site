@@ -7,6 +7,11 @@ use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\PlayerController;
 use Illuminate\Support\Facades\Route;
 
+// Public pages, linked from the Google Play listing.
+Route::view('/privacy-policy', 'legal.privacy')->name('privacy');
+Route::get('/delete-account', [AccountController::class, 'deleteForm'])->name('delete-account');
+Route::post('/delete-account', [AccountController::class, 'delete'])->middleware(['signed.in', 'throttle:5,1']);
+
 Route::middleware('signed.out')->group(function () {
     Route::get('/signin', [AuthController::class, 'signInForm'])->name('signin');
     Route::post('/signin', [AuthController::class, 'signIn'])->middleware('throttle:10,1');

@@ -465,3 +465,34 @@ button { cursor: pointer; }
 .flash { margin: 0 var(--edge) 12px; padding: 12px 16px; border-radius: 12px; background: rgba(91, 227, 176, .12); color: var(--success); font-size: 14px; }
 .app-promo { display: flex; gap: 14px; align-items: center; }
 .app-promo svg { width: 28px; height: 28px; fill: var(--success); flex: none; }
+
+/* ---- legal pages (privacy policy, delete account) -------------------------------------------- */
+.doc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px var(--edge); max-width: 860px; margin: 0 auto; }
+.doc-head .logo { font-size: 28px; }
+.doc { max-width: 860px; margin: 0 auto; padding: 8px var(--edge) 48px; color: rgba(255, 255, 255, .88); }
+.doc h1 { font-size: 34px; line-height: 38px; font-weight: 900; letter-spacing: -.75px; color: #fff; margin: 8px 0 4px; }
+.doc h2 { font-size: 20px; line-height: 26px; font-weight: 700; color: #fff; margin: 32px 0 8px; }
+.doc h2::after { content: ""; display: block; width: 36px; height: 3px; background: var(--pink); margin-top: 6px; }
+.doc p, .doc li { font-size: 16px; line-height: 26px; }
+.doc ul { padding-left: 22px; margin: 8px 0; }
+.doc li { margin: 4px 0; }
+.doc a { color: var(--pink-bright); text-decoration: underline; text-underline-offset: 2px; }
+.doc .updated { color: var(--mist); font-size: 14px; margin: 0 0 16px; }
+.doc .panel { background: var(--plum-900); border-radius: 16px; padding: 18px 20px; margin: 16px 0; }
+.doc .panel.warn { border: 1px solid rgba(255, 107, 129, .4); }
+.doc .steps { counter-reset: step; list-style: none; padding: 0; }
+.doc .steps li { counter-increment: step; position: relative; padding-left: 40px; margin: 12px 0; }
+.doc .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255, 46, 147, .22); color: var(--pink-bright); font-weight: 800; font-size: 14px; display: grid; place-items: center;
+}
+.doc form { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+.doc .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.doc .check input { accent-color: var(--pink); width: 20px; height: 20px; margin-top: 3px; flex: none; }
+.btn-danger { width: 100%; height: 52px; border-radius: 10px; background: var(--error); color: var(--night); }
+.btn-danger:hover { background: #ff8799; }
+.doc-foot { max-width: 860px; margin: 0 auto; padding: 24px var(--edge) 40px; border-top: 1px solid var(--plum-800); display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--mist); }
+.doc-foot a:hover { color: #fff; }
+.legal-links { text-align: center; font-size: 13px; color: var(--mist); display: flex; gap: 16px; justify-content: center; }
+.legal-links a:hover { color: #fff; }
+.doc a.btn { color: #fff; text-decoration: none; }
