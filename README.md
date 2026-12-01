@@ -1,66 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# JTV website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The JTV streaming site. It looks and works like the Jmedia phone, tablet and TV apps:
 
-## About Laravel
+- Home: a featured hero, Continue watching, Top 10, and genre rows.
+- Search, title details (episodes, cast, production), and the player.
+- Account, M-Pesa subscribe, payment history, My devices, Link a TV, and profile.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+It's Laravel 10 with Blade, plain CSS and a little JavaScript. There's no database. Everything comes from the
+streamer API (`jammotv-streamer`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Run it
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```
+composer install
+cp .env.example .env && php artisan key:generate
+php artisan serve --host 0.0.0.0 --port 8200
+```
 
-## Learning Laravel
+## Settings (`.env`)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Setting | What it is |
+|---|---|
+| `JTV_API_URL` | The API, as this server reaches it, e.g. `http://127.0.0.1:8000` on the same machine |
+| `JTV_PUBLIC_API_URL` | The API as viewers' browsers reach it, e.g. `https://api.jmedia.co.ke`. Artwork and the video stream load from here |
+| `JTV_GOOGLE_CLIENT_ID` | The web OAuth client for "Continue with Google". Leave it empty to hide the button. Add the site's origin to the client's **Authorised JavaScript origins** in Google Cloud |
+| `JTV_DEV_TOOLS` | `true` shows the fake M-Pesa buttons. Use it only against an API running with `STREAMER_MPESA_ENV=fake` |
+| `SESSION_LIFETIME` | How long a viewer stays signed in, in minutes. The default, `86400`, is 60 days |
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+**The API must allow this site.** List the site's origin in the API's `STREAMER_CORS_ORIGINS`, for example
+`["https://jmedia.co.ke"]`. In production, also list it in the `map $http_origin` block of the API's
+`deploy/nginx.conf`: video segments sent through X-Accel lose the API's own CORS headers, and nginx adds them back.
+Without both, the player can't load the stream.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## How it works
 
-## Laravel Sponsors
+- **Sign-in.** The viewer's access and refresh tokens stay on the server, in the cache, under a random key
+  kept in the session. They never reach the browser. When the access token expires, one request refreshes it
+  under a lock and the others use the new pair. Refresh tokens rotate, and reusing an old one makes the API
+  revoke the sign-in, so the refresh must happen only once. If the refresh is refused, the viewer is sent to
+  sign in again.
+- **Devices.** Each browser gets a long-lived `jtv_device` cookie (`web-<uuid>`). The site sends it as the
+  `device_id` when signing in and when playing. It also sends a label such as "Web · Chrome on Windows".
+  *My devices* uses both to mark this browser and the device that's streaming.
+- **Playback** follows the same rules as the apps:
+  1. Start a session with `POST /playback/sessions`. The account allows one screen.
+  2. If another device is already playing, the API answers 409. The player then offers *Watch here instead*,
+     which retries with `takeover: true`.
+  3. The player plays `hls_url` with hls.js. Safari plays HLS natively instead.
+  4. It sends a heartbeat every `heartbeat_interval_s`, including while paused.
+  5. A 410 stops playback and explains why, for example "taken_over".
+  6. On leaving the page, it sends the last position and stops the session with `sendBeacon`.
+  7. The settings menu offers Quality (Auto or a fixed height) and Speed.
+- **Subscribe** sends an M-Pesa STK push. The payment page then polls until the payment succeeds or fails. If
+  a payment is already waiting, the site follows that one.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Tests
 
-### Premium Partners
+```
+php artisan test
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+The API is faked with `Http::fake`. The tests cover:
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- sign-in;
+- a single token refresh, and sign-out when the refresh is rejected;
+- the pages;
+- the stream limit and takeover;
+- the public stream URL;
+- heartbeats after a session ends;
+- a payment already in progress;
+- TV codes.

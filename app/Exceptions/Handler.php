@@ -4,6 +4,8 @@ namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
+use App\Exceptions\ApiException;
+use App\Exceptions\SignedOutException;
 
 class Handler extends ExceptionHandler
 {
@@ -25,6 +27,25 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        $this->ignore(SignedOutException::class);
+        $this->ignore(ApiException::class);
+
+        // The API stopped accepting the sign-in: back to sign-in, then back here.
+        $this->renderable(function (SignedOutException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Signed out', 'signed_out' => true], 401);
+            }
+            return redirect()->guest(route('signin'))->with('expired', $e->expired);
+        });
+
+        $this->renderable(function (ApiException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $e->getMessage(), 'code' => $e->errorCode] + $e->body,
+                    $e->status ?: 503);
+            }
+            return response()->view('error', ['message' => $e->getMessage()], $e->status === 404 ? 404 : ($e->status ?: 503));
         });
     }
 }
