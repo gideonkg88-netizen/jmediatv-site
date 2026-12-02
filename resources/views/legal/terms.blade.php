@@ -29,8 +29,9 @@
 
 <h2>2. Plans and payment</h2>
 <ul>
-    <li>Watching needs an active plan. Prices are shown in the app and on the website before you pay. They're in
-        Kenya shillings and include any taxes we're required to charge.</li>
+    <li>Watching needs an active plan. We offer plans of different lengths, for example weekly or monthly. Each
+        plan's price and length are shown in the app and on the website before you pay, in Kenya shillings,
+        including any taxes we're required to charge.</li>
     <li>You pay with <b>M-Pesa</b>. We send a payment request to the number you choose, and your plan starts as soon
         as M-Pesa confirms the payment.</li>
     <li><b>Plans don't renew automatically.</b> When your time runs out, watching stops until you pay again. We never
