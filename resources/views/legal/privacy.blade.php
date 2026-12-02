@@ -13,7 +13,7 @@
 <p>
     This policy explains what personal data {{ $company }} ("we", "us") collects when you use the JTV
     apps for Android phones, tablets and TVs and the website at {{ parse_url(config('app.url'), PHP_URL_HOST) ?: 'jmediatv.co.ke' }},
-    why we collect it, who we share it with, and the choices you have. We follow the Kenya Data Protection Act, 2019.
+    why we collect it, who we share it with, and the choices you have. We follow the Kenya Data Protection Act, 2019. Using JTV is also covered by our <a href="{{ route('terms') }}">terms of service</a>.
 </p>
 
 <h2>What we collect</h2>

@@ -24,7 +24,7 @@
         <div class="google-slot" id="google-button"></div>
     @endif
     <a class="text-btn" href="{{ route('register') }}" style="text-align: center">New here? Create an account</a>
-    <p class="legal-links"><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('delete-account') }}">Delete account</a></p>
+    <p class="legal-links"><a href="{{ route('terms') }}">Terms</a><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('delete-account') }}">Delete account</a></p>
 </form>
 
 @if (config('jtv.google_client_id'))

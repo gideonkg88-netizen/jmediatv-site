@@ -25,6 +25,7 @@
 </main>
 <footer class="doc-foot">
     <span>© {{ date('Y') }} {{ config('jtv.company') }}</span>
+    <a href="{{ route('terms') }}">Terms of service</a>
     <a href="{{ route('privacy') }}">Privacy policy</a>
     <a href="{{ route('delete-account') }}">Delete your account</a>
     <a href="mailto:{{ config('jtv.support_email') }}">{{ config('jtv.support_email') }}</a>

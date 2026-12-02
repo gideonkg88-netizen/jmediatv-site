@@ -152,6 +152,9 @@ class SiteTest extends TestCase
     public function test_privacy_and_delete_pages_are_public(): void
     {
         $this->get('/privacy-policy')->assertOk()->assertSee('Privacy policy')->assertSee('Safaricom');
+        $this->get('/terms')->assertOk()->assertSee('Terms of service')->assertSee("Plans don't renew automatically", false)
+            ->assertSee('one screen at a time')->assertSee('/privacy-policy', false);
+        $this->get('/register')->assertSee('/terms', false);
         $this->get('/delete-account')->assertOk()->assertSee('Sign in to delete')->assertSee('What we keep');
     }
 

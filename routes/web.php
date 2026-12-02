@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public pages, linked from the Google Play listing.
 Route::view('/privacy-policy', 'legal.privacy')->name('privacy');
+Route::view('/terms', 'legal.terms')->name('terms');
 Route::get('/delete-account', [AccountController::class, 'deleteForm'])->name('delete-account');
 Route::post('/delete-account', [AccountController::class, 'delete'])->middleware(['signed.in', 'throttle:5,1']);
 

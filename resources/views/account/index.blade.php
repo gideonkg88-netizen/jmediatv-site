@@ -57,7 +57,7 @@
             <a class="btn btn-small" href="{{ config('jtv.play_store_url') }}" target="_blank" rel="noopener" style="margin-left:auto">Google Play</a>
         </div>
         <a class="setting danger" href="{{ route('delete-account') }}" style="border-radius: 16px; background: var(--plum-900)"><x-icon name="close"/><span class="txt"><b>Delete account</b></span><x-icon name="chevron" class="chev"/></a>
-        <p class="legal-links"><a href="{{ route('privacy') }}">Privacy policy</a><span>JTV on the web</span></p>
+        <p class="legal-links"><a href="{{ route('terms') }}">Terms</a><a href="{{ route('privacy') }}">Privacy policy</a><span>JTV on the web</span></p>
     </div>
 </div>
 @endsection

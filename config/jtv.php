@@ -23,4 +23,5 @@ return [
     'company' => env('JTV_COMPANY', 'JTV'),
     'support_email' => env('JTV_SUPPORT_EMAIL', 'support@jmediatv.co.ke'),
     'policy_updated' => env('JTV_POLICY_UPDATED', '2026-12-01'),
+    'terms_updated' => env('JTV_TERMS_UPDATED', '2026-12-02'),
 ];
