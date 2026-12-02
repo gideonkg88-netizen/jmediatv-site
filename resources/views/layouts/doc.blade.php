@@ -6,12 +6,14 @@
     <meta name="theme-color" content="#0E0719">
     <title>@yield('title') · JTV</title>
     <meta name="description" content="@yield('description')">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon-64.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     <link rel="stylesheet" href="{{ asset('css/jtv.css') }}?v={{ filemtime(public_path('css/jtv.css')) }}">
 </head>
 <body>
 <header class="doc-head">
-    <a href="{{ route('home') }}" class="logo" aria-label="JTV home">JTV</a>
+    <a href="{{ route('home') }}" aria-label="JTV home"><img class="logo-img" src="{{ asset('images/jtv-wordmark.png') }}" alt="JTV"></a>
     @if (app(\App\Services\Jammo::class)->signedIn())
         <a class="btn btn-small" href="{{ route('account') }}">Account</a>
     @else

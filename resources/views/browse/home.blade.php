@@ -2,7 +2,7 @@
 
 @section('content')
 <header class="topbar" data-topbar>
-    <span class="logo">JTV</span>
+    <img class="logo-img topbar-logo" src="{{ asset('images/jtv-wordmark.png') }}" alt="JTV">
     @if ($account['plan_active'] ?? false)<span class="premium">PREMIUM</span>@endif
     <a href="{{ route('account') }}" aria-label="Account">@include('partials.avatar', ['name' => ($account['display_name'] ?? null) ?: ($account['email'] ?? null)])</a>
 </header>

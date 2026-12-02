@@ -5,7 +5,7 @@
 <form class="form" method="post" action="{{ route('signin') }}">
     @csrf
     <div class="brand">
-        <span class="logo">JTV</span>
+        <img class="logo-img xl" src="{{ asset('images/jtv-wordmark.png') }}" alt="JTV">
         <h1 class="headline-sm">Unlimited films and series.</h1>
         <p class="muted" style="margin: 0">Watch on the web, your phone, tablet and TV.</p>
     </div>

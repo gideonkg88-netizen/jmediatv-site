@@ -5,7 +5,7 @@
 <form class="form" method="post" action="{{ route('register') }}">
     @csrf
     <div class="brand" style="padding-bottom: 8px">
-        <a href="{{ route('signin') }}" class="logo">JTV</a>
+        <a href="{{ route('signin') }}" aria-label="JTV"><img class="logo-img lg" src="{{ asset('images/jtv-wordmark.png') }}" alt="JTV"></a>
     </div>
     <h1 class="headline-sm" style="padding: 8px 0 4px">Create your account</h1>
     <div class="field">

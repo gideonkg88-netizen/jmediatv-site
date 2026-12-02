@@ -103,7 +103,7 @@ button { cursor: pointer; }
     background: linear-gradient(to bottom, rgba(14, 7, 25, calc(.45 + .55 * var(--scrolled, 0))), rgba(14, 7, 25, var(--scrolled, 0)));
 }
 @media (min-width: 600px) { .topbar { left: var(--rail); } }
-.topbar .logo { margin-right: auto; font-size: 22px; opacity: var(--scrolled, 0); transition: opacity .2s; }
+.topbar .topbar-logo { margin-right: auto; height: 28px; opacity: var(--scrolled, 0); transition: opacity .2s; }
 .avatar {
     display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none;
     background: linear-gradient(135deg, var(--pink-bright), var(--pink), var(--pink-deep));
@@ -496,3 +496,10 @@ button { cursor: pointer; }
 .legal-links { text-align: center; font-size: 13px; color: var(--mist); display: flex; gap: 16px; justify-content: center; }
 .legal-links a:hover { color: #fff; }
 .doc a.btn { color: #fff; text-decoration: none; }
+
+/* JTV logo images: the white wordmark on dark pages, the pink tile in the rail. */
+.logo-img { display: block; height: 32px; width: auto; }
+.logo-img.lg { height: 48px; margin: 0 auto; }
+.logo-img.xl { height: 72px; margin: 0 auto 6px; }
+.jmark { -webkit-text-fill-color: initial; background: none; padding: 0; }
+.jmark img { width: 44px; height: 44px; display: block; border-radius: 11px; }
